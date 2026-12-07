@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre Nosaltres - BirresBCN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="../styles.css">
     <link rel="icon" href="../img/favicon.png">
 </head>
@@ -22,7 +23,39 @@
     </header>
 
     <main class="main-content">
+        <section class="project-info">
+            <p>Saps quan quedes amb un amic per fer unes birres, per explicar-vos xafarderies, 
+                o per parlar de la vida? Doncs d'aquí neix aquesta idea, 
+                d'un parell d'amics buscant un bar on prendre unes cerveses i preguntant-se quan valdrà a cada lloc. 
+                Doncs ara ja ho sabem.</p>
+        </section>
+
+        <section class="coverage-section" aria-labelledby="coverage-title">
+            <h3>Quants bars portem?</h3>
+            <div id="coverage-total" class="coverage-total"></div>
+            <h3 class="coverage-total-title">Total</h3>
+            <p id="coverage-total-count" class="coverage-total-count"></p>
+            <button id="coverage-toggle" class="coverage-toggle" type="button" aria-expanded="false" aria-controls="coverage-districts">
+                Veure per districtes
+                <span class="coverage-toggle-arrow" aria-hidden="true">▾</span>
+            </button>
+            <div id="coverage-districts" class="coverage-districts" hidden></div>
+            <p class="coverage-source">
+                * Dades estimades del nombre de bars a Barcelona segons el
+                <a href="https://portaldades.ajuntament.barcelona.cat/ca/estad%C3%ADstiques/fsokzddxhd?view=map" target="_blank" rel="noopener noreferrer">portal de dades de l'Ajuntament de Barcelona</a>.
+            </p>
+            <p id="coverage-error" class="coverage-error" role="alert" hidden></p>
+        </section>
+
+        <section class="plots-info">
+            <h3>Vols més informació?</h3>
+            <p>Si vols saber-ne més sobre les dades que hem recopilat ...</p>
+            <a href="../plots/" class="plots-button">Mira les gràfiques!</a>
+        </section>
+
+
         <section class="intro">
+            <h3>Qui som?</h3>
 
             <div class="group-image">
                 <img src="../img/pandilla.png" alt="La pandilla">
@@ -32,51 +65,44 @@
                 <div class="person">
                     <!-- <img src="img/miki.jpg" alt="Miki"> -->
                     <h3>Miki</h3>
-                    <p>Miki va ser qui va tenir la idea inicial del projecte. Com a gran aficionat a la cervesa, 
-                        va pensar que seria fantàstic poder trobar un lloc on poder veure els preus de la cervesa a diversos bars de Barcelona, 
-                        per poder prendre la millor cervesa al millor preu. Va començar amb un mapa senzill per localitzar els bars que venien cervesa, 
-                        però no va ser fins que Diego es va afegir al projecte que aquest va començar a guanyar força.</p>
+                    <p>El CEO. El que va tenir la idea original. Ja que el <i>graphic design</i> is his passion, també s'ha encarregat del disseny de la web.
+                    <br><br>Birra fav: Alhambra
+                    </p>
                 </div>
                 <div class="person">
                     <!-- <img src="img/diego.jpg" alt="Diego"> -->
                     <h3>Diego</h3>
-                    <p>Tot i que Diego no és un gran fan de la cervesa com Miki, té una gran passió pels números, la programació, l'estadística i el disseny web. 
-                        Va ajudar a millorar la plataforma, afegint funcionalitats noves i creant un disseny atractiu i fàcil d'usar.</p>
+                    <p>El CTO. El que ha programat la web. Tot i que Diego no és tant fan de la cervesa com Miki, té una gran passió per la programació, l'estadística i el disseny web. 
+                        Ha ajudat a millorar la plataforma, afegint funcionalitats noves.
+                    <br><br>Birra fav: <i>"Totes saben igual"</i>
+                    </p>
+
                 </div>
                 <div class="person">
                     <!-- <img src="img/diego.jpg" alt="Camarós"> -->
                     <h3>Camarós</h3>
-                    <p>Le gusta la cerveza.</p>
+                    <p>Le gusta la cerveza.
+                    <br><br><br>Birra fav: Heineken
+                    </p>
                 </div>
             </div>
         </section>
 
-        <section class="project-info">
-            <h2>El Projecte</h2>
-            <p>El projecte <strong>BirresBCN</strong> va sorgir de la combinació d'aquestes dues passions: la cervesa i la tecnologia. 
-                Miki va començar a recollir dades sobre els preus de la cervesa a diferents bars de Barcelona, i va muntar la primera versió de la web.
-                Diego va ajudar a millorar-la en una plataforma web interactiva que no només permet veure els preus, sinó que també fa possible cercar bars i filtrar per preu, entre altres coses.</p>
-            <p>Amb la finalitat d'ajudar els amants de la cervesa a trobar les millors ofertes als bars de la ciutat, vam crear una eina útil i senzilla d'usar, 
-                on tothom pot consultar els preus de la cervesa i veure en temps real on trobar les millors opcions. Així que, si ets un amant de la cervesa i vols saber on comprar-la a bon preu, aquí trobaràs tot el que necessites!</p>
-        </section>
-
-        <section class="tech">
-            <h2>Tecnologia Utilitzada</h2>
-            <p>Per fer realitat aquest projecte, vam utilitzar diverses eines i tecnologies per a crear una plataforma potent i visualment atractiva:</p>
-            <ul>
-                <li><strong>Python</strong> - Per gestionar les dades i processar el fitxer CSV amb la informació dels bars.</li>
-                <li><strong>Folium</strong> - Per crear el mapa interactiu amb markers, HeatMap i geolocalització dels bars de cervesa a Barcelona.</li>
-                <li><strong>HTML, CSS i JavaScript</strong> - Per crear la pàgina web, dissenyar el mapa i la taula interactiva, i oferir una experiència d'usuari agradable.</li>
-            </ul>
+        <section class="contact">
+            <h3>Ens vols dir alguna cosa?</h3>
+            <p><i class="fa fa-envelope"></i> <a href="mailto:hola@birres.cat">hola@birres.cat</a></p>
         </section>
 
     </main>
 
     <footer>
         <div class="footer-content">
-            <p>&copy; 2024 BirresBCN. Tots els drets reservats.</p>
+            <p>&copy; 2024 Birres.cat. Tots els drets reservats.</p>
         </div>
     </footer>
 
+    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="coverage.js"></script>
 </body>
 </html>

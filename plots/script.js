@@ -1,13 +1,4 @@
-function getDistrictInitials(name) {
-  if (name.toUpperCase() === 'TOTAL') return 'TOTAL';
-
-  const usesDash = name.includes('-');
-  const parts = name.split(/[\s\-]+/).map(w => w[0].toUpperCase());
-
-  return usesDash ? `${parts[0]}-${parts.slice(1).join('')}` : parts.join('');
-}
-
-
+let plot_color = '#4F50FF'; // Default color for plots
 
 
 /**
@@ -72,7 +63,7 @@ function plotBarChart(districts, prices) {
     x: districtAvgArray.map(d => d.district),
     y: districtAvgArray.map(d => d.avgPrice.toFixed(2)),
     type: 'bar',
-    marker: { color: 'teal' },
+    marker: { color: plot_color },
     text: districtAvgArray.map(d => d.district),       // Label inside the bar
     textposition: 'inside',                            // Position: inside the bar
     insidetextanchor: 'start',                         // Align text
@@ -105,7 +96,7 @@ function plotScatterPlot(locals, prices) {
     type: 'scatter',
     text: barArray.map(b => b.name),
     hovertemplate: '<b>%{text}</b><br>Price: %{y:.2f}€<extra></extra>',
-    marker: { size: 8, color: 'indigo' }
+    marker: { size: 8, color: plot_color }
   }];
 
   const scatterLayout = {
@@ -143,7 +134,7 @@ function plotHistogramWithNormalDistribution(prices) {
   const histogramData = [{
     x: prices,
     type: 'histogram',
-    marker: { color: 'teal' },
+    marker: { color: plot_color },
     opacity: 0.6,
     showlegend: false,
     hoverinfo: "x+y"
@@ -186,114 +177,6 @@ function plotHistogramWithNormalDistribution(prices) {
 
 
 /**
- * Crea gráficos de rosco (donut) por districte amb el percentatge de bars registrats.
- */
-function plotCompletenessDonuts(districts, containerId = 'donut-grid') {
-  // Total de bars oficials per districte (datos estimats/manuals) !!!UPDATE (https://portaldades.ajuntament.barcelona.cat/ca/estad%C3%ADstiques/fsokzddxhd?view=map)
-  const officialTotals = {
-    'Ciutat Vella': 405,
-    'Eixample': 1001,
-    'Gràcia': 259,
-    'Horta-Guinardó': 178,
-    'Les Corts': 168,
-    'Nou Barris': 162,
-    'Sant Andreu': 154,
-    'Sant Martí': 653,
-    'Sants-Montjuïc': 341,
-    'Sarrià-Sant Gervasi': 284,
-  };
-
-  const countMap = {};
-  districts.forEach(d => {
-    countMap[d] = (countMap[d] || 0) + 1;
-  });
-
-  const container = document.getElementById(containerId);
-  container.innerHTML = '';
-
-  const allDistricts = ['TOTAL', ...Object.keys(officialTotals)];
-
-  // Calculate total bars for the "TOTAL" donut
-  const totalRegistered = Object.keys(officialTotals).reduce((sum, d) => sum + (countMap[d] || 0), 0);
-  const totalOfficial = Object.values(officialTotals).reduce((sum, n) => sum + n, 0);
-
-  const getValues = (district) => {
-    if (district === 'TOTAL') {
-      return [totalRegistered, totalOfficial - totalRegistered];
-    } else {
-      const reg = countMap[district] || 0;
-      const tot = officialTotals[district];
-      return [reg, tot - reg];
-    }
-  };
-
-  const donutFontSize = window.innerWidth < 500 ? 9 : 12;
-  allDistricts.forEach((district,i) => {
-    const [registered, missing] = getValues(district);
-    const percent = ((registered / (registered + missing)) * 100).toFixed(0);
-
-    const div = document.createElement('div');
-    div.className = i === 0 ? 'featured' : 'inner';    // div.id = `donut-${district.replace(/\s+/g, '-')}`;
-    div.id = `donut-${i}`;
-    container.appendChild(div);
-
-    const isTotal = district.toUpperCase() === 'TOTAL';
-
-    const data = [{
-      values: [registered, missing],
-      labels: ['Registrats', 'Falten'],
-      hole: 0.5,
-      type: 'pie',
-      marker: {
-        colors: ['mediumseagreen', 'lightgrey']
-      },
-      textinfo: "none"
-    }];
-
-    const layout = {
-      title: isTotal ? 
-        { text: ' ', font: { size: 14 },automargin:true, pad: {t:0,b:0,r:10000,l:10000} } : undefined,
-      annotations: [
-        ...(isTotal
-          ? [{
-              text: 'Quants bars portem?',
-              font: { size: 16 },
-              showarrow: false,
-              x: 0.5,
-              y: 1.012,//change this if title not showing well
-              xref: 'paper',
-              yref: 'paper',
-              xanchor: 'center',
-              yanchor: 'bottom',
-            }]
-          : []),
-        
-        {
-        font: { size: donutFontSize + 2 }, x: 0.5, y: 0.5,
-        showarrow: false,
-        text: `${percent}%<br><span style="font-size:${donutFontSize}px">${registered}/${registered + missing}</span>`,
-      },
-      {
-        font: { size: 14 }, x: isTotal ? 0.5 : 0.95, y: isTotal ? 0.06 : 1.0,
-        bgcolor: 'rgb(247, 202, 217)',
-        bordercolor: 'rgb(63, 63, 63)',
-        showarrow: false,
-        text: `${getDistrictInitials(district)}`,
-      }],
-      showlegend: false,
-      margin: { t: 0, b: 0, l: 0, r: 0 }
-    };
-
-    Plotly.newPlot(div.id, data, layout, {
-      displaylogo: false,          // 🔹 removes the Plotly logo
-      modeBarButtonsToRemove: [ 'toImage',],
-      responsive: true             // 🔹 optional: makes charts responsive
-    });  
-  });
-}
-
-
-/**
  * Genera dos tablas HTML: Top 5 bares más baratos y más caros.
  */
 function generateTop5Tables(locals, prices, districts, links, containerId = 'top5Table') {
@@ -317,7 +200,7 @@ function generateTop5Tables(locals, prices, districts, links, containerId = 'top
   toggleButton.style.marginBottom = '12px';
   toggleButton.style.padding = '6px 12px';
   toggleButton.style.border = 'none';
-  toggleButton.style.backgroundColor = '#009688';
+  toggleButton.style.backgroundColor = '#4F50FF';
   toggleButton.style.color = 'white';
   toggleButton.style.borderRadius = '6px';
   toggleButton.style.cursor = 'pointer';
@@ -480,5 +363,4 @@ fetch('../data/dades_birres.csv')
     plotBarChart(districts, prices);
     plotScatterPlot(locals, prices);
     generateTop5Tables(locals, prices, districts, links);
-    plotCompletenessDonuts(districts);
   });
